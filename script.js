@@ -1,61 +1,64 @@
-// Accessible contact form validation.
-// Without JavaScript the browser's built-in validation still works.
+/* Theme preference + front-end-only contact form demo */
 (function () {
-  var form = document.getElementById("contact-form");
-  if (!form) return;
+  "use strict";
 
-  // Turn off the browser's popup bubbles so our own accessible messages are used.
-  form.noValidate = true;
+  var root = document.documentElement;
+  var themeKey = "preethika-portfolio-theme";
 
-  var status = document.getElementById("form-status");
-
-  var rules = [
-    { id: "name", message: "Please enter your name." },
-    { id: "email", message: "Please enter a valid email address, for example name@example.com." },
-    { id: "message", message: "Please enter your message." }
-  ];
-
-  function validateField(rule) {
-    var input = document.getElementById(rule.id);
-    var error = document.getElementById(rule.id + "-error");
-    var valid = input.value.trim() !== "" && input.checkValidity();
-
-    if (valid) {
-      input.removeAttribute("aria-invalid");
-      error.textContent = "";
-    } else {
-      input.setAttribute("aria-invalid", "true");
-      error.textContent = rule.message;
+  function getSavedTheme() {
+    try {
+      var value = localStorage.getItem(themeKey);
+      return value === "light" || value === "dark" ? value : null;
+    } catch (error) {
+      return null;
     }
-    return valid;
   }
 
-  // Re-check a field when the user leaves it.
-  rules.forEach(function (rule) {
-    document.getElementById(rule.id).addEventListener("blur", function () {
-      validateField(rule);
-    });
-  });
+  function getPreferredTheme() {
+    return getSavedTheme() || (
+      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light"
+    );
+  }
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    status.textContent = "";
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    var button = document.getElementById("theme-toggle");
+    if (!button) return;
 
-    var firstInvalid = null;
-    rules.forEach(function (rule) {
-      if (!validateField(rule) && !firstInvalid) {
-        firstInvalid = document.getElementById(rule.id);
-      }
-    });
+    var isDark = theme === "dark";
+    button.setAttribute("aria-pressed", String(isDark));
+    button.querySelector("[data-label]").textContent = isDark ? "Light mode" : "Dark mode";
+    button.querySelector("[data-icon]").textContent = isDark ? "☀" : "☾";
+  }
 
-    if (firstInvalid) {
-      // Move keyboard focus to the first problem so screen reader users hear it.
-      firstInvalid.focus();
-      return;
+  document.addEventListener("DOMContentLoaded", function () {
+    applyTheme(getPreferredTheme());
+
+    var themeButton = document.getElementById("theme-toggle");
+    if (themeButton) {
+      themeButton.addEventListener("click", function () {
+        var nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem(themeKey, nextTheme);
+        } catch (error) {
+          /* The theme still works for this page if storage is unavailable. */
+        }
+      });
     }
 
-    // Demo only: replace this with a real submit (Formspree, Netlify Forms, etc.).
-    status.textContent = "Thank you! Your message has been sent.";
-    form.reset();
+    var form = document.getElementById("contact-form");
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = form.elements.name.value.trim();
+        var status = document.getElementById("form-status");
+        status.textContent = "Thanks" + (name ? ", " + name : "") +
+          "! This is a demo form, so your message hasn't been sent.";
+        form.reset();
+      });
+    }
   });
 })();

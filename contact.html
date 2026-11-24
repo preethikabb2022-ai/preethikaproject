@@ -1,151 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Contact | Preethika - Portfolio</title>
-
-    <meta name="description" content="Contact Preethika for projects, internships and collaborations.">
-    <meta name="author" content="Preethika">
-    <meta name="robots" content="index, follow">
-
-    <link rel="stylesheet" href="style.css">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Contact | Preethika Portfolio">
-    <meta property="og:description" content="Get in touch with Preethika.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Preethika B B about internships, projects and collaborations.">
+  <meta name="theme-color" content="#fbf8ff">
+  <title>Contact | Preethika B B</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html">preethika<span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html" aria-current="page">Contact</a></nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span data-icon aria-hidden="true">☾</span><span data-label>Dark mode</span></button>
+  </div></header>
 
-    <a class="skip-link" href="#main-content">
-        Skip to main content
-    </a>
-
-    <header class="site-header">
-        <div class="container header-inner">
-
-            <a class="logo" href="index.html">Preethika</a>
-
-            <nav aria-label="Main navigation">
-                <ul class="nav-list">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="contact.html" aria-current="page">Contact</a></li>
-                </ul>
-            </nav>
-
-        </div>
-    </header>
-
-    <main id="main-content" class="container">
-
-        <h1>Contact Me</h1>
-
-        <p>
-            Fill in the form below and I'll get back to you as soon as possible.
-        </p>
-
-        <section aria-labelledby="form-heading">
-
-            <h2 id="form-heading">Send Me a Message</h2>
-
-            <form id="contact-form">
-
-                <fieldset>
-                    <legend>Your Details</legend>
-
-                    <div class="form-field">
-                        <label for="name">Your Name *</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            required
-                            autocomplete="name">
-                    </div>
-
-                    <div class="form-field">
-                        <label for="email">Your Email *</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            required
-                            autocomplete="email">
-                    </div>
-
-                </fieldset>
-
-                <fieldset>
-                    <legend>Your Message</legend>
-
-                    <div class="form-field">
-                        <label for="subject">Subject</label>
-                        <input
-                            type="text"
-                            id="subject"
-                            name="subject">
-                    </div>
-
-                    <div class="form-field">
-                        <label for="message">Message *</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="6"
-                            required></textarea>
-                    </div>
-
-                </fieldset>
-
-                <button type="submit" class="button">
-                    Send Message
-                </button>
-
-                <p id="form-status" role="status" aria-live="polite"></p>
-
-            </form>
-
-        </section>
-
-        <aside aria-labelledby="other-heading">
-
-            <h2 id="other-heading">Other Ways to Reach Me</h2>
-
-            <p>
-                Email:
-                <a href="mailto:preethikabb2022@gmail.com">
-                    preethikabb2022@gmail.com
-                </a>
-            </p>
-
-        </aside>
-
-    </main>
-
-    <footer class="site-footer">
-
-        <div class="container footer-inner">
-
-            <p>&copy; 2026 Preethika. All rights reserved.</p>
-
-            <nav aria-label="Footer navigation">
-                <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="contact.html" aria-current="page">Contact</a></li>
-                </ul>
-            </nav>
-
-        </div>
-
-    </footer>
-
-    <script src="script.js"></script>
-
+  <main id="main" class="container page-main">
+    <header class="page-hero"><p class="eyebrow">LET'S CONNECT</p><h1>Have something in <span class="gradient-text">mind?</span></h1><p>I'd love to hear about an opportunity, a project idea or simply connect with people who enjoy building things.</p></header>
+    <div class="contact-layout">
+      <section class="info-card contact-form-card">
+        <p class="card-kicker">DROP ME A NOTE</p><h2>Send a message</h2>
+        <form id="contact-form" class="form" action="#" method="post">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="What should I call you?" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required><span class="hint">So I know where to reply.</span></div>
+          <div class="field"><label for="message">Your message</label><textarea id="message" name="message" placeholder="Tell me a little about it..." required></textarea></div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          <button class="button button-primary submit-button" type="submit">Prepare message <span aria-hidden="true">↗</span></button>
+          <p class="form-note">This demo form displays a confirmation only. It does not send or store messages yet.</p>
+        </form>
+      </section>
+      <aside class="contact-aside">
+        <div class="info-card contact-detail-card"><div class="card-icon lavender">⌖</div><p class="card-kicker">LOCATION</p><h3>Chennai, India</h3><p class="muted">Tamil Nadu</p></div>
+        <div class="info-card contact-detail-card"><div class="card-icon peach">✉</div><p class="card-kicker">OPEN TO</p><h3>New opportunities</h3><p class="muted">Internships · Learning · Collaborations</p></div>
+        <div class="contact-quote"><span>“</span><p>Every great project starts with a conversation.</p></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html">preethika<span>.</span></a><p>Designed with curiosity · © 2026 Preethika B B</p><a href="projects.html">Explore my work ↗</a></div></footer>
 </body>
 </html>
